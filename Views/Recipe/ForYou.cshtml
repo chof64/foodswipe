@@ -3,117 +3,15 @@
 
 @{
     ViewData["Title"] = Model?.strMeal ?? "Random Recipe";
-    var hostName = "";
-    if (!string.IsNullOrEmpty(Model.strSource))
-    {
-        try { hostName = new Uri(Model.strSource).Host; }
-        catch { hostName = Model.strSource; } // Fallback if URI is invalid
-    }
+    // var hostName = ""; // Removed, using Model.SourceHostName
+    // if (!string.IsNullOrEmpty(Model.strSource))
+    // {
+    //     try { hostName = new Uri(Model.strSource).Host; }
+    //     catch { hostName = Model.strSource; } // Fallback if URI is invalid
+    // }
 }
 
-<style>
-    .recipe-hero {
-        position: relative;
-        height: 350px; /* Adjusted height */
-        background-size: cover;
-        background-position: center;
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        border-radius: .375rem; /* Bootstrap's default card/alert rounding */
-        margin-bottom: 2rem;
-        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15); /* Subtle shadow */
-    }
-    .recipe-hero::before { /* Overlay for better text readability */
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.55); /* Slightly darker overlay */
-        border-radius: .375rem;
-    }
-    .recipe-hero-content {
-        position: relative; /* To be on top of the overlay */
-        z-index: 1;
-        padding: 20px;
-    }
-    .recipe-hero-content h1 {
-        font-size: 2.5rem; /* Adjusted for balance */
-        font-weight: bold;
-        margin-bottom: 0.75rem;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
-    }
-    .recipe-hero-content .meta-info {
-        font-size: 0.95rem; /* Slightly smaller */
-        margin-top: 10px;
-        opacity: 0.9;
-    }
-    .recipe-hero-content .meta-info span {
-        margin: 0 8px; /* Adjusted spacing */
-    }
-
-    .recipe-section-title {
-        font-size: 1.6rem; /* Adjusted */
-        font-weight: 500; /* Standard weight */
-        margin-top: 1.5rem; /* Consistent top margin */
-        margin-bottom: 1rem;
-        border-bottom: 1px solid #e9ecef; /* Bootstrap's light border color */
-        padding-bottom: 0.6rem;
-        color: #343a40; /* Darker text for titles */
-    }
-
-    .ingredients-list {
-        list-style: none;
-        padding-left: 0;
-    }
-    .ingredients-list li {
-        padding: 0.4rem 0; /* Adjusted padding */
-        font-size: 0.9rem; /* Standard body text size */
-        color: #495057; /* Softer text color */
-    }
-
-    .instructions-text {
-        white-space: pre-wrap;
-        line-height: 1.75; /* Increased for readability */
-        font-size: 0.9rem;
-        color: #495057;
-    }
-
-    .recipe-meta-area {
-        margin-bottom: 1.5rem; /* Space below tags/source */
-    }
-    .recipe-meta-area .badge {
-        margin-right: 6px;
-        margin-bottom: 6px;
-        font-size: 0.8rem; /* Smaller badges */
-        padding: 0.4em 0.6em; /* Adjusted padding */
-    }
-    .source-link {
-        font-size: 0.85rem;
-        color: #6c757d;
-    }
-    .source-link a {
-        color: #586069; /* Slightly darker link */
-        text-decoration: underline;
-    }
-
-    .youtube-link-container {
-        margin-top: 2rem; /* More space above YouTube button */
-        margin-bottom: 1rem;
-    }
-    .youtube-embed-container {
-        margin-top: 2rem;
-        margin-bottom: 1.5rem;
-    }
-    .btn-another-recipe {
-        margin-top: 1.5rem;
-        margin-bottom: 2rem; /* More space at the very bottom */
-    }
-</style>
+<link rel="stylesheet" href="~/css/recipe.css" />
 
 @if (!string.IsNullOrEmpty(ViewData["ErrorMessage"] as string))
 {
@@ -123,6 +21,8 @@
 }
 else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
 {
+    var ingredients = Model.GetIngredients(); // Store ingredients list
+
     <div class="recipe-page-container">
 
         <!-- Hero Section -->
@@ -150,7 +50,7 @@ else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
             @if (!string.IsNullOrEmpty(Model.strSource))
             {
                 <p class="source-link mb-0">
-                    Source: <a href="@Model.strSource" target="_blank" rel="noopener noreferrer">@hostName</a>
+                    Source: <a href="@Model.strSource" target="_blank" rel="noopener noreferrer">@Model.SourceHostName</a>
                 </p>
             }
         </div>
@@ -159,10 +59,10 @@ else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
         <div class="row gx-lg-5"> <!-- Added gutter for larger screens -->
             <div class="col-lg-5 mb-4 mb-lg-0">
                 <h3 class="recipe-section-title">Ingredients</h3>
-                @if (Model.GetIngredients().Any())
+                @if (ingredients.Any()) // Use stored list
                 {
                     <ul class="ingredients-list">
-                        @foreach (var item in Model.GetIngredients())
+                        @foreach (var item in ingredients) // Use stored list
                         {
                             <li><strong>@item.Measure</strong> @item.Ingredient</li>
                         }
@@ -187,25 +87,25 @@ else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
                 <!-- YouTube Embed Start (Moved Here) -->
                 @if (!string.IsNullOrEmpty(Model.strYoutube))
                 {
-                    string? youtubeVideoId = null;
-                    try
-                    {
-                        Uri youtubeUri = new Uri(Model.strYoutube);
-                        var queryParams = QueryHelpers.ParseQuery(youtubeUri.Query);
-                        if (queryParams.TryGetValue("v", out var videoIdValue))
-                        {
-                            youtubeVideoId = videoIdValue.FirstOrDefault();
-                        }
-                        else if (youtubeUri.Host == "youtu.be")
-                        {
-                            youtubeVideoId = youtubeUri.AbsolutePath.TrimStart('/');
-                        }
-                    }
-                    catch (UriFormatException) { /* Invalid URI, videoId will remain null */ }
+                    // string? youtubeVideoId = null; // Removed, using Model.YoutubeVideoId
+                    // try
+                    // {
+                    //     Uri youtubeUri = new Uri(Model.strYoutube);
+                    //     var queryParams = QueryHelpers.ParseQuery(youtubeUri.Query);
+                    //     if (queryParams.TryGetValue("v", out var videoIdValue))
+                    //     {
+                    //         youtubeVideoId = videoIdValue.FirstOrDefault();
+                    //     }
+                    //     else if (youtubeUri.Host == "youtu.be")
+                    //     {
+                    //         youtubeVideoId = youtubeUri.AbsolutePath.TrimStart('/');
+                    //     }
+                    // }
+                    // catch (UriFormatException) { /* Invalid URI, videoId will remain null */ }
 
-                    if (!string.IsNullOrEmpty(youtubeVideoId))
+                    if (!string.IsNullOrEmpty(Model.YoutubeVideoId))
                     {
-                        var embedUrl = $"https://www.youtube.com/embed/{youtubeVideoId}";
+                        var embedUrl = $"https://www.youtube.com/embed/{Model.YoutubeVideoId}";
                         <div class="youtube-embed-container">
                             <div class="ratio ratio-16x9">
                                 <iframe src="@embedUrl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
