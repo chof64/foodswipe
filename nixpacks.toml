@@ -2,4 +2,4 @@
 nixpkgsArchive = '8fff54379ca15c3f4fa2a8fc62acc1b0b0a15c31'
 
 [phases.build]
-cmds = ['dotnet publish --no-restore -c Release -o out -r linux-arm64 --self-contained true /p:PublishSingleFile=true'] 
+cmds = ['dotnet publish foodswipe.csproj --no-restore -c Release -o out -r linux-arm64 --self-contained true /p:PublishSingleFile=true'] 
