@@ -7,7 +7,6 @@
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/foodswipe.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
@@ -25,6 +24,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" href="/foryou">For You</a> 
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="LikedRecipes" asp-action="Index">Liked Recipes</a>
                         </li>
                     </ul>
                 </div>
