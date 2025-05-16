@@ -19,6 +19,50 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: #f8f9fa; /* Default light gray background for consistency */
+}
+
+/* Navbar custom styling */
+.navbar {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e9ecef; /* Subtle border for separation */
+}
+
+.navbar-brand {
+    font-weight: 600; /* Make brand slightly bolder */
+    font-size: 1.25rem; /* Slightly larger brand text */
+    color: #007bff; /* Example primary color, adjust as needed */
+}
+
+.navbar-brand:hover {
+    color: #0056b3;
+}
+
+.navbar-nav .nav-link {
+    color: #495057; /* Softer color for nav links */
+    font-weight: 500;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    transition: color 0.15s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #007bff; /* Primary color on hover */
+}
+
+.navbar-nav .nav-link.active {
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* Optional: Adjust toggler appearance if needed */
+.navbar-toggler {
+    border-color: rgba(0,0,0,0.05);
+}
+
+.navbar-toggler-icon {
+    /* If you want to customize the hamburger icon color, you might need to use a background-image SVG here */
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

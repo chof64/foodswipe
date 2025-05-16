@@ -1,17 +1,34 @@
-.recipe-hero {
-    position: relative;
-    height: 350px; /* Adjusted height */
-    background-size: cover;
-    background-position: center;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border-radius: .375rem; /* Bootstrap's default card/alert rounding */
-    margin-bottom: 2rem;
-    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15); /* Subtle shadow */
+/* Minimalist design for Recipe Page */
+body {
+    background-color: #f8f9fa; /* Light gray background for the whole page */
 }
+
+.recipe-page-container {
+    background-color: #ffffff;
+    max-width: 900px; /* Control max width for readability */
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.075);
+}
+
+/* Hero section styling */
+.recipe-hero {
+    position: relative; /* Needed for the overlay */
+    min-height: 450px; /* Increased height for the image area */
+    background-size: cover; /* Ensures the inline background image covers the area */
+    background-position: center center; /* Centers the background image */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers the content within the hero */
+    align-items: center;   /* Horizontally centers the content */
+    text-align: center;    /* For text elements within recipe-hero-content */
+    padding: 2rem 1rem;    /* Padding for the content inside the hero */
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #ffffff; /* Default text color for hero content */
+}
+
 .recipe-hero::before { /* Overlay for better text readability */
     content: '';
     position: absolute;
@@ -19,83 +36,157 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.55); /* Slightly darker overlay */
-    border-radius: .375rem;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+    z-index: 0; /* Behind the content */
+    /* If using border-radius on .recipe-hero, it should also be applied here if the image doesn't fill the corners */
 }
+
 .recipe-hero-content {
-    position: relative; /* To be on top of the overlay */
+    position: relative; /* To sit on top of the ::before overlay */
     z-index: 1;
-    padding: 20px;
 }
+
 .recipe-hero-content h1 {
-    font-size: 2.5rem; /* Adjusted for balance */
-    font-weight: bold;
+    font-size: 2.5rem; /* Prominent title */
+    font-weight: 600;
+    color: #ffffff; /* White text for contrast */
     margin-bottom: 0.75rem;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
-}
-.recipe-hero-content .meta-info {
-    font-size: 0.95rem; /* Slightly smaller */
-    margin-top: 10px;
-    opacity: 0.9;
-}
-.recipe-hero-content .meta-info span {
-    margin: 0 8px; /* Adjusted spacing */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7); /* Text shadow for definition */
 }
 
-.recipe-section-title {
-    font-size: 1.6rem; /* Adjusted */
-    font-weight: 500; /* Standard weight */
-    margin-top: 1.5rem; /* Consistent top margin */
-    margin-bottom: 1rem;
-    border-bottom: 1px solid #e9ecef; /* Bootstrap's light border color */
-    padding-bottom: 0.6rem;
-    color: #343a40; /* Darker text for titles */
-}
-
-.ingredients-list {
-    list-style: none;
-    padding-left: 0;
-}
-.ingredients-list li {
-    padding: 0.4rem 0; /* Adjusted padding */
-    font-size: 0.9rem; /* Standard body text size */
-    color: #495057; /* Softer text color */
-}
-
-.instructions-text {
-    white-space: pre-wrap;
-    line-height: 1.75; /* Increased for readability */
+.recipe-hero .meta-info {
     font-size: 0.9rem;
-    color: #495057;
+    color: #f0f0f0; /* Light gray/off-white for meta info */
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+.recipe-hero .meta-info span {
+    margin-right: 10px;
+}
+.recipe-hero .meta-info i {
+    margin-right: 5px;
 }
 
+/* Meta area for tags and source */
 .recipe-meta-area {
-    margin-bottom: 1.5rem; /* Space below tags/source */
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.9rem;
+    text-align: center; /* Center tags and source */
 }
+
 .recipe-meta-area .badge {
-    margin-right: 6px;
-    margin-bottom: 6px;
-    font-size: 0.8rem; /* Smaller badges */
-    padding: 0.4em 0.6em; /* Adjusted padding */
+    font-size: 0.8rem;
+    padding: 0.4em 0.7em;
+    margin: 0.2em;
+    background-color: #e9ecef;
+    color: #495057;
+    border: none;
 }
-.source-link {
+
+.recipe-meta-area .source-link {
+    margin-top: 0.75rem;
     font-size: 0.85rem;
-    color: #6c757d;
 }
-.source-link a {
-    color: #586069; /* Slightly darker link */
+.recipe-meta-area .source-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+.recipe-meta-area .source-link a:hover {
     text-decoration: underline;
 }
 
-.youtube-link-container {
-    margin-top: 2rem; /* More space above YouTube button */
-    margin-bottom: 1rem;
+
+/* Section titles (Ingredients, Instructions) */
+.recipe-section-title {
+    font-size: 1.75rem; 
+    font-weight: 500;
+    color: #343a40;
+    margin-top: 2rem; 
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dee2e6;
 }
+
+/* Ingredients list styling */
+.ingredients-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 1rem;
+    color: #495057;
+}
+
+.ingredients-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f3f5; /* Very light separator */
+}
+
+.ingredients-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredients-list strong {
+    color: #343a40;
+    margin-right: 0.5em;
+}
+
+/* Instructions text styling */
+.instructions-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #343a40;
+    white-space: pre-wrap; /* Preserve line breaks from API */
+    margin-bottom: 2rem;
+}
+
+/* YouTube embed */
 .youtube-embed-container {
-    margin-top: 2rem;
-    margin-bottom: 1.5rem;
-}
-.btn-another-recipe {
     margin-top: 1.5rem;
-    margin-bottom: 2rem; /* More space at the very bottom */
+    margin-bottom: 2rem;
+    border-radius: 8px; 
+    overflow: hidden; /* Ensures iframe respects border-radius */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.youtube-link-container a {
+    font-size: 0.9rem;
+}
+
+/* Action buttons container (if coming from foryou) 
+   Leverages .foryou-actions from foryou.css if linked 
+   This div is already centered by text-center in the view */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .recipe-page-container {
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+    .recipe-hero {
+        min-height: 350px; /* Adjusted hero height for tablets */
+    }
+    .recipe-hero-content h1 {
+        font-size: 2rem;
+    }
+    .recipe-section-title {
+        font-size: 1.5rem;
+    }
+    /* Ingredients and Instructions will stack naturally due to Bootstrap grid */
+}
+
+@media (max-width: 576px) {
+    .recipe-page-container {
+        padding: 1rem;
+    }
+    .recipe-hero {
+        min-height: 300px; /* Adjusted hero height for mobile */
+    }
+    .recipe-hero-content h1 {
+        font-size: 1.75rem;
+    }
+    .recipe-hero .meta-info,
+    .recipe-meta-area {
+        font-size: 0.85rem;
+    }
 } 
