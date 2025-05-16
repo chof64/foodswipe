@@ -30,8 +30,8 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}"
     // .WithStaticAssets(); // It's unclear if this is needed with UseStaticFiles, let's comment it out for now.
-
+);
 
 app.Run();
