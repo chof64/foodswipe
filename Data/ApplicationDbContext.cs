@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using foodswipe.Models;
 
 namespace foodswipe.Data
 {
@@ -7,5 +8,7 @@ namespace foodswipe.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
+
+        public DbSet<LikedRecipe> LikedRecipes { get; set; }
     }
 } 
