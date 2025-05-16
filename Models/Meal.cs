@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Net.Http.Headers;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace foodswipe.Models
 {
@@ -57,25 +60,73 @@ namespace foodswipe.Models
         public string? strCreativeCommonsConfirmed { get; set; }
         public string? dateModified { get; set; }
 
+        public string? SourceHostName
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(strSource)) return null;
+                try { return new Uri(strSource).Host; }
+                catch { return strSource; } // Fallback if URI is invalid
+            }
+        }
+
+        public string? YoutubeVideoId
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(strYoutube)) return null;
+                try
+                {
+                    Uri youtubeUri = new Uri(strYoutube);
+                    var queryParams = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(youtubeUri.Query);
+                    if (queryParams.TryGetValue("v", out var videoIdValue))
+                    {
+                        return videoIdValue.FirstOrDefault();
+                    }
+                    else if (youtubeUri.Host == "youtu.be")
+                    {
+                        return youtubeUri.AbsolutePath.TrimStart('/');
+                    }
+                    return null;
+                }
+                catch (UriFormatException) { return null; /* Invalid URI */ }
+            }
+        }
+
         public List<(string Ingredient, string Measure)> GetIngredients()
         {
             var ingredients = new List<(string, string)>();
-            for (int i = 1; i <= 20; i++)
-            {
-                string? ingredient = GetType().GetProperty($"strIngredient{i}")?.GetValue(this, null)?.ToString();
-                string? measure = GetType().GetProperty($"strMeasure{i}")?.GetValue(this, null)?.ToString();
+            
+            AddIngredientMeasure(ingredients, strIngredient1, strMeasure1);
+            AddIngredientMeasure(ingredients, strIngredient2, strMeasure2);
+            AddIngredientMeasure(ingredients, strIngredient3, strMeasure3);
+            AddIngredientMeasure(ingredients, strIngredient4, strMeasure4);
+            AddIngredientMeasure(ingredients, strIngredient5, strMeasure5);
+            AddIngredientMeasure(ingredients, strIngredient6, strMeasure6);
+            AddIngredientMeasure(ingredients, strIngredient7, strMeasure7);
+            AddIngredientMeasure(ingredients, strIngredient8, strMeasure8);
+            AddIngredientMeasure(ingredients, strIngredient9, strMeasure9);
+            AddIngredientMeasure(ingredients, strIngredient10, strMeasure10);
+            AddIngredientMeasure(ingredients, strIngredient11, strMeasure11);
+            AddIngredientMeasure(ingredients, strIngredient12, strMeasure12);
+            AddIngredientMeasure(ingredients, strIngredient13, strMeasure13);
+            AddIngredientMeasure(ingredients, strIngredient14, strMeasure14);
+            AddIngredientMeasure(ingredients, strIngredient15, strMeasure15);
+            AddIngredientMeasure(ingredients, strIngredient16, strMeasure16);
+            AddIngredientMeasure(ingredients, strIngredient17, strMeasure17);
+            AddIngredientMeasure(ingredients, strIngredient18, strMeasure18);
+            AddIngredientMeasure(ingredients, strIngredient19, strMeasure19);
+            AddIngredientMeasure(ingredients, strIngredient20, strMeasure20);
 
-                if (!string.IsNullOrWhiteSpace(ingredient))
-                {
-                    ingredients.Add((ingredient, measure ?? ""));
-                }
-                else
-                {
-                    // Stop if we hit an empty ingredient
-                    break; 
-                }
-            }
             return ingredients;
+        }
+
+        private void AddIngredientMeasure(List<(string Ingredient, string Measure)> ingredients, string? ingredient, string? measure)
+        {
+            if (!string.IsNullOrWhiteSpace(ingredient))
+            {
+                ingredients.Add((ingredient, measure ?? ""));
+            }
         }
     }
 
