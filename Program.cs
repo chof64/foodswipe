@@ -19,16 +19,19 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles(); // Serve static files from wwwroot
+
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
+// app.MapStaticAssets(); // It's unclear if this is needed with UseStaticFiles, let's comment it out for now.
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    // .WithStaticAssets(); // It's unclear if this is needed with UseStaticFiles, let's comment it out for now.
 
 
 app.Run();
