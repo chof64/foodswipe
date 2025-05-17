@@ -8,9 +8,11 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Authorization; // Add this line
 
 namespace foodswipe.Controllers
 {
+    [Authorize] // Add this attribute
     public class LikedRecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -97,4 +99,4 @@ namespace foodswipe.Controllers
             return RedirectToAction(nameof(Index));
         }
     }
-} 
+}

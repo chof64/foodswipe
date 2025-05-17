@@ -7,9 +7,11 @@ using System.Linq;
 using Microsoft.Extensions.Logging; // Added for ILogger
 using foodswipe.Data; // Added for ApplicationDbContext
 using System; // Added for DateTime
+using Microsoft.AspNetCore.Authorization; // Add this line
 
 namespace foodswipe.Controllers
 {
+    [Authorize] // Add this attribute
     public class ForYouController : Controller
     {
         private readonly IHttpClientFactory _httpClientFactory;
@@ -85,4 +87,4 @@ namespace foodswipe.Controllers
             return RedirectToAction(nameof(ForYou));
         }
     }
-} 
+}
