@@ -18,7 +18,8 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  /* margin-bottom: 60px; */ 
+  padding-top: 56px; /* Added to prevent content from being hidden by fixed-top navbar */
   background-color: #f8f9fa; /* Default light gray background for consistency */
 }
 
@@ -63,6 +64,7 @@ body {
 
 .navbar-toggler-icon {
     /* If you want to customize the hamburger icon color, you might need to use a background-image SVG here */
+    /* This ruleset was previously empty and caused an error. Adding a comment to make it non-empty or remove if not needed. */
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
