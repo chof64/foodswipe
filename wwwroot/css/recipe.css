@@ -36,6 +36,87 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
+<<<<<<< HEAD
+    background: rgba(0, 0, 0, 0.55); /* Slightly darker overlay */
+    border-radius: .375rem;
+}
+.recipe-hero-content {
+    position: relative; /* To be on top of the overlay */
+    z-index: 1;
+    padding: 20px;
+}
+.recipe-hero-content h1 {
+    font-size: 2.5rem; /* Adjusted for balance */
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+.recipe-hero-content .meta-info {
+    font-size: 0.95rem; /* Slightly smaller */
+    margin-top: 10px;
+    opacity: 0.9;
+}
+.recipe-hero-content .meta-info span {
+    margin: 0 8px; /* Adjusted spacing */
+}
+
+.recipe-section-title {
+    font-size: 1.6rem; /* Adjusted */
+    font-weight: 500; /* Standard weight */
+    margin-top: 1.5rem; /* Consistent top margin */
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e9ecef; /* Bootstrap's light border color */
+    padding-bottom: 0.6rem;
+    color: #343a40; /* Darker text for titles */
+}
+
+.ingredients-list {
+    list-style: none;
+    padding-left: 0;
+}
+.ingredients-list li {
+    padding: 0.4rem 0; /* Adjusted padding */
+    font-size: 0.9rem; /* Standard body text size */
+    color: #495057; /* Softer text color */
+}
+
+.instructions-text {
+    white-space: pre-wrap;
+    line-height: 1.75; /* Increased for readability */
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.recipe-meta-area {
+    margin-bottom: 1.5rem; /* Space below tags/source */
+}
+.recipe-meta-area .badge {
+    margin-right: 6px;
+    margin-bottom: 6px;
+    font-size: 0.8rem; /* Smaller badges */
+    padding: 0.4em 0.6em; /* Adjusted padding */
+}
+.source-link {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+.source-link a {
+    color: #586069; /* Slightly darker link */
+    text-decoration: underline;
+}
+
+.youtube-link-container {
+    margin-top: 2rem; /* More space above YouTube button */
+    margin-bottom: 1rem;
+}
+.youtube-embed-container {
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+.btn-another-recipe {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem; /* More space at the very bottom */
+=======
     background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
     z-index: 0; /* Behind the content */
     /* If using border-radius on .recipe-hero, it should also be applied here if the image doesn't fill the corners */
@@ -189,4 +270,5 @@ body {
     .recipe-meta-area {
         font-size: 0.85rem;
     }
+>>>>>>> main
 } 
