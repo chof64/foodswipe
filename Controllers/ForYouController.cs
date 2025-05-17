@@ -7,9 +7,13 @@ using System.Linq;
 using Microsoft.Extensions.Logging; // Added for ILogger
 using foodswipe.Data; // Added for ApplicationDbContext
 using System; // Added for DateTime
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims; // Added for User.FindFirstValue
+using Microsoft.EntityFrameworkCore; // Add this for FirstOrDefaultAsync
 
 namespace foodswipe.Controllers
 {
+    [Authorize] // Add this attribute
     public class ForYouController : Controller
     {
         private readonly IHttpClientFactory _httpClientFactory;
@@ -67,14 +71,33 @@ namespace foodswipe.Controllers
         {
             if (string.IsNullOrEmpty(recipeId))
             {
-                // Optionally: add a tempdata message for the user
+                return RedirectToAction(nameof(ForYou));
+            }
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Get current user's ID
+            if (string.IsNullOrEmpty(userId))
+            {
+                // This case should ideally not be hit if [Authorize] is working correctly
+                // but as a safeguard:
+                return Unauthorized(); // Or RedirectToAction("Login", "Account");
+            }
+
+            // Check if the user has already liked this recipe
+            var existingLike = await _context.LikedRecipes
+                                        .FirstOrDefaultAsync(lr => lr.RecipeId == recipeId && lr.UserId == userId);
+
+            if (existingLike != null)
+            {
+                // User has already liked this recipe, perhaps provide feedback or just redirect
+                // TempData["InfoMessage"] = "You have already liked this recipe.";
                 return RedirectToAction(nameof(ForYou));
             }
 
             var likedRecipe = new LikedRecipe
             {
                 RecipeId = recipeId,
-                LikedAt = DateTime.UtcNow
+                LikedAt = DateTime.UtcNow,
+                UserId = userId // Save the UserId
             };
 
             _context.LikedRecipes.Add(likedRecipe);
@@ -85,4 +108,4 @@ namespace foodswipe.Controllers
             return RedirectToAction(nameof(ForYou));
         }
     }
-} 
+}

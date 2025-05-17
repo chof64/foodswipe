@@ -8,9 +8,12 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Authorization; // Add this line
+using System.Security.Claims; // Added for User.FindFirstValue
 
 namespace foodswipe.Controllers
 {
+    [Authorize] // Add this attribute
     public class LikedRecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -28,7 +31,19 @@ namespace foodswipe.Controllers
         public async Task<IActionResult> Index()
         {
             ViewData["Title"] = "Liked Recipes";
-            var likedRecipeEntries = await _context.LikedRecipes.OrderByDescending(lr => lr.LikedAt).ToListAsync();
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Get current user's ID
+            if (string.IsNullOrEmpty(userId))
+            {
+                // This case should ideally not be hit if [Authorize] is working correctly
+                return Unauthorized(); // Or RedirectToAction("Login", "Account");
+            }
+
+            var likedRecipeEntries = await _context.LikedRecipes
+                                             .Where(lr => lr.UserId == userId) // Filter by UserId
+                                             .OrderByDescending(lr => lr.LikedAt)
+                                             .ToListAsync();
+
             var displayModels = new List<LikedRecipeDisplayViewModel>();
             var httpClient = _httpClientFactory.CreateClient();
 
@@ -82,7 +97,15 @@ namespace foodswipe.Controllers
                 return BadRequest("Invalid ID.");
             }
 
-            var likedRecipe = await _context.LikedRecipes.FindAsync(likedRecipeEntryId);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Get current user's ID
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            var likedRecipe = await _context.LikedRecipes
+                                      .FirstOrDefaultAsync(lr => lr.Id == likedRecipeEntryId && lr.UserId == userId); // Ensure user owns the like
+
             if (likedRecipe == null)
             {
                 _logger.LogWarning("Attempted to delete a liked recipe with ID {LikedRecipeEntryId} that was not found.", likedRecipeEntryId);
@@ -97,4 +120,4 @@ namespace foodswipe.Controllers
             return RedirectToAction(nameof(Index));
         }
     }
-} 
+}
