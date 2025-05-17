@@ -10,5 +10,6 @@ namespace foodswipe.Data
         }
 
         public DbSet<LikedRecipe> LikedRecipes { get; set; }
+        public DbSet<User> Users { get; set; }
     }
-} 
+}
