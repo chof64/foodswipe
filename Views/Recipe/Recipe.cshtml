@@ -2,21 +2,29 @@
 @using Microsoft.AspNetCore.WebUtilities
 
 @{
-    ViewData["Title"] = Model?.strMeal ?? "Random Recipe";
-    // var hostName = ""; // Removed, using Model.SourceHostName
-    // if (!string.IsNullOrEmpty(Model.strSource))
-    // {
-    //     try { hostName = new Uri(Model.strSource).Host; }
-    //     catch { hostName = Model.strSource; } // Fallback if URI is invalid
-    // }
+    // Title is now set in the controller based on success/failure
+    // ViewData["Title"] = Model?.strMeal ?? "Recipe Details"; 
+    var attemptedRecipeId = ViewData["AttemptedRecipeId"] as string;
+    var cameFrom = ViewData["CameFrom"] as string;
 }
 
 <link rel="stylesheet" href="~/css/recipe.css" />
+@if (cameFrom == "foryou") // Link foryou.css if coming from foryou for button styles
+{
+    <link rel="stylesheet" href="~/css/foryou.css" asp-append-version="true" />
+}
 
 @if (!string.IsNullOrEmpty(ViewData["ErrorMessage"] as string))
 {
-    <div class="alert alert-danger" role="alert">
+    <div class="alert alert-danger text-center" role="alert">
         @ViewData["ErrorMessage"]
+        <div class="mt-3">
+            @if (!string.IsNullOrEmpty(attemptedRecipeId))
+            {
+                <a href="@($"/recipe?id={attemptedRecipeId}")" class="btn btn-primary me-2">Try Again</a>
+            }
+            <a href="/foryou" class="btn btn-secondary">Discover Other Recipes</a>
+        </div>
     </div>
 }
 else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
@@ -123,20 +131,40 @@ else if (Model != null && !string.IsNullOrEmpty(Model.idMeal))
             </div>
         </div>
 
-        <!-- Action Button -->
-        <div class="text-center">
-            <a href="/foryou" class="btn btn-primary btn-another-recipe"> <i class="bi bi-shuffle"></i> Get Another Random Recipe</a>
+        <!-- Action Buttons: Conditionally show Like/Dislike or nothing -->
+        <div class="text-center mt-4 mb-3">
+            @if (cameFrom == "foryou")
+            {
+                <div class="foryou-actions justify-content-center">
+                    <a href="/foryou" class="btn btn-action btn-dislike" aria-label="Dislike - Find another recipe">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                    <form asp-controller="ForYou" asp-action="LikeRecipe" method="post" class="d-inline">
+                        <input type="hidden" name="recipeId" value="@Model.idMeal" />
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-action btn-like" aria-label="Like this recipe">
+                            <i class="bi bi-check-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            }
         </div>
     </div>
 }
 else
 {
-    <p>No recipe data available. Try refreshing!</p>
-    <div class="text-center mt-4 mb-5">
-        <a href="/foryou" class="btn btn-primary btn-lg">Try Again</a>
+    <div class="text-center">
+        <p>No recipe data to display. This usually means the provided ID was invalid or there was an issue fetching it.</p>
+         <div class="mt-3">
+            @if (!string.IsNullOrEmpty(attemptedRecipeId))
+            {
+                <a href="@($"/recipe?id={attemptedRecipeId}")" class="btn btn-primary me-2">Try Again with ID: @attemptedRecipeId</a>
+            }
+            <a href="/foryou" class="btn btn-secondary">Discover Recipes</a>
+        </div>
     </div>
 }
 
 @section Scripts {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-}
+} 
