@@ -21,12 +21,14 @@ namespace foodswipe.Controllers
         }
 
         [HttpGet]
+        [Route("/register")] // Added route attribute
         public IActionResult Register()
         {
             return View();
         }
 
         [HttpPost]
+        [Route("/register")] // Added route attribute
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (ModelState.IsValid)
@@ -51,12 +53,13 @@ namespace foodswipe.Controllers
                 var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("ForYou", "ForYou"); // Changed redirect to ForYou page
             }
             return View(model);
         }
 
         [HttpGet]
+        [Route("/login")] // Added route attribute
         public IActionResult Login(string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -64,6 +67,7 @@ namespace foodswipe.Controllers
         }
 
         [HttpPost]
+        [Route("/login")] // Added route attribute
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -96,7 +100,7 @@ namespace foodswipe.Controllers
                     }
                     else
                     {
-                        return RedirectToAction("Index", "Home");
+                        return RedirectToAction("ForYou", "ForYou"); // Changed redirect to ForYou page
                     }
                 }
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -112,6 +116,7 @@ namespace foodswipe.Controllers
         }
 
         [HttpGet]
+        [Route("/account")] // Added route attribute
         public IActionResult Account()
         {
             var userEmail = User.FindFirstValue(ClaimTypes.Name);
