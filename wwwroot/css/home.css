@@ -1,6 +1,7 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(180deg, #fdfcfa 0%, #fbf9f3 100%); /* Subtle gradient background */
+    /* background: linear-gradient(180deg, #fdfcfa 0%, #fbf9f3 100%); */ /* Subtle gradient background */
+    background-color: #C6EDC3; /* New solid background color */
     color: #333; /* Standard dark text color */
     margin: 0;
     padding: 0;
