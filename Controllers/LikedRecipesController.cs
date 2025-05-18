@@ -49,40 +49,60 @@ namespace foodswipe.Controllers
 
             foreach (var entry in likedRecipeEntries)
             {
-                try
+                // Try to get the meal from the database first
+                var meal = await _context.Meals.FindAsync(entry.RecipeId);
+
+                if (meal == null)
                 {
-                    var response = await httpClient.GetAsync($"https://www.themealdb.com/api/json/v1/1/lookup.php?i={entry.RecipeId}");
-                    if (response.IsSuccessStatusCode)
+                    // Meal not in DB, try fetching from API as a fallback
+                    _logger.LogInformation("Meal with ID {RecipeId} not found in local DB, fetching from API.", entry.RecipeId);
+                    try
                     {
-                        var jsonString = await response.Content.ReadAsStringAsync();
-                        var mealApiResponse = JsonSerializer.Deserialize<MealApiResponse>(jsonString, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                        var meal = mealApiResponse?.Meals?.FirstOrDefault();
-                        if (meal != null)
+                        var response = await httpClient.GetAsync($"https://www.themealdb.com/api/json/v1/1/lookup.php?i={entry.RecipeId}");
+                        if (response.IsSuccessStatusCode)
                         {
-                            displayModels.Add(new LikedRecipeDisplayViewModel
+                            var jsonString = await response.Content.ReadAsStringAsync();
+                            var mealApiResponse = JsonSerializer.Deserialize<MealApiResponse>(jsonString, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                            meal = mealApiResponse?.Meals?.FirstOrDefault();
+                            if (meal != null && !string.IsNullOrEmpty(meal.idMeal))
                             {
-                                MealDetails = meal,
-                                LikedRecipeEntryId = entry.Id
-                            });
+                                // Save the newly fetched meal to the database
+                                var existingMeal = await _context.Meals.FindAsync(meal.idMeal);
+                                if (existingMeal == null)
+                                {
+                                    _context.Meals.Add(meal);
+                                    await _context.SaveChangesAsync(); // Save changes after adding new meal
+                                    _logger.LogInformation("Saved new meal with ID {RecipeId} from API to DB.", meal.idMeal);
+                                }
+                            }
                         }
                         else
                         {
-                            _logger.LogWarning("Recipe with ID {RecipeId} not found in TheMealDB API or API response format issue.", entry.RecipeId);
+                            _logger.LogWarning("Failed to fetch recipe ID {RecipeId} from TheMealDB API. Status Code: {StatusCode}", entry.RecipeId, response.StatusCode);
                         }
                     }
-                    else
+                    catch (HttpRequestException ex)
                     {
-                        _logger.LogWarning("Failed to fetch recipe ID {RecipeId} from TheMealDB API. Status Code: {StatusCode}", entry.RecipeId, response.StatusCode);
+                        _logger.LogError(ex, "Error fetching recipe ID {RecipeId} from TheMealDB API.", entry.RecipeId);
+                    }
+                    catch (JsonException ex)
+                    {
+                        _logger.LogError(ex, "Error deserializing recipe data for recipe ID {RecipeId} from TheMealDB API.", entry.RecipeId);
                     }
                 }
-                catch (HttpRequestException ex)
+
+                if (meal != null)
                 {
-                    _logger.LogError(ex, "Error fetching recipe ID {RecipeId} from TheMealDB API.", entry.RecipeId);
-                    // Optionally, decide if you want to skip this recipe or show a placeholder
+                    displayModels.Add(new LikedRecipeDisplayViewModel
+                    {
+                        MealDetails = meal,
+                        LikedRecipeEntryId = entry.Id
+                    });
                 }
-                catch (JsonException ex)
+                else
                 {
-                    _logger.LogError(ex, "Error deserializing recipe data for recipe ID {RecipeId} from TheMealDB API.", entry.RecipeId);
+                    _logger.LogWarning("Could not retrieve meal with ID {RecipeId} from DB or API.", entry.RecipeId);
+                    // Optionally, add a placeholder or skip if meal is still null
                 }
             }
             return View(displayModels);
