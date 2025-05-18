@@ -37,13 +37,13 @@
             </div>
             <div class="foryou-actions">
                 <a href="/foryou" class="btn btn-action btn-dislike" aria-label="Dislike">
-                    <i class="bi bi-x-lg"></i>
+                    <i class="bi bi-arrow-clockwise"></i>
                 </a>
-                <form asp-controller="ForYou" asp-action="LikeRecipe" method="post">
+                <form asp-controller="ForYou" asp-action="LikeRecipe" method="post" style="display: inline;">
                     <input type="hidden" name="recipeId" value="@Model.idMeal" />
                     @Html.AntiForgeryToken()
                     <button type="submit" class="btn btn-action btn-like" aria-label="Like">
-                        <i class="bi bi-check-lg"></i>
+                        <i class="bi bi-heart-fill"></i>
                     </button>
                 </form>
             </div>
@@ -56,4 +56,4 @@
             <a href="/foryou" class="btn btn-primary">Try Again</a>
         </div>
     }
-</div> 
+</div>
