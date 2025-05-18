@@ -1,31 +1,113 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* background: linear-gradient(180deg, #fdfcfa 0%, #fbf9f3 100%); */ /* Subtle gradient background */
+    background-color: #C6EDC3; /* New solid background color */
+    color: #333; /* Standard dark text color */
+    margin: 0;
+    padding: 0;
+}
+
 .hero-section {
-    background-color: #f8f9fa;
-    padding: 4rem 2rem;
+    background-color: #fdfcfa; /* Consistent with body or a very light complementary shade */
+    padding: 5rem 2rem; /* Generous padding */
     text-align: center;
+    border-bottom: 1px solid #eee; /* Subtle separator line */
 }
 
 .hero-section h1 {
-    font-size: 3rem;
-    font-weight: bold;
+    font-size: 2.8rem; /* Slightly reduced for a cleaner look */
+    font-weight: 700; /* Bold but not overly heavy */
+    color: #2c3e50; /* Dark, professional blue/grey, similar to image text */
     margin-bottom: 1rem;
 }
 
 .hero-section p {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
+    font-size: 1.15rem; /* Comfortable reading size */
+    color: #555; /* Softer grey for paragraph text */
+    margin-bottom: 2.5rem;
+    max-width: 600px; /* Constrain line length for readability */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Retaining .btn-primary for the existing button, but styling it like the image's green button */
+.hero-section .btn-primary {
+    background-color: #8dbf8b; /* Softer, muted green similar to image */
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px; /* Pill-shaped button */
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    border: none; /* Remove default border */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.hero-section .btn-primary:hover {
+    background-color: #7cac7a; /* Darker shade of the muted green on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    color: white; /* Ensure text color remains white on hover */
 }
 
 .info-section {
     padding: 4rem 2rem;
-    text-align: center;
+    background-color: #ffffff; /* White background for this section for contrast */
 }
 
 .info-section h2 {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #2c3e50; /* Consistent heading color */
+    text-align: center;
+    margin-bottom: 3rem;
 }
 
-.info-section .col-md-4 {
-    margin-bottom: 2rem;
-} 
+/* Styles for the feature cards container */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem; /* Spacing between cards */
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 10px; /* Rounded corners for cards */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Softer, more modern shadow */
+    padding: 2rem;
+    width: 100%;
+    max-width: 320px; /* Max width for cards, adjust as needed */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    font-size: 2.5rem; /* Example size, adjust if using actual icons */
+    color: #8dbf8b; /* Accent color for icons, matching the new button color */
+    margin-bottom: 1rem;
+    /* If you use image icons or SVGs, you might need different styling here */
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333; /* Darker text for card titles */
+    margin-top: 0; /* Reset margin if icon is above */
+    margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: #666; /* Slightly lighter text for card paragraph */
+    line-height: 1.6;
+}
+
+/* Removing the old .info-section .col-md-4 as .feature-card is used now */

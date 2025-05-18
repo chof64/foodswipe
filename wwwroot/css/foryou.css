@@ -1,173 +1,202 @@
 body {
-    /* Matching the orange background from the image is a larger layout change.
-       Keeping default body background for now, focusing on card UI.
-       Consider a wrapper div if page-specific background is needed without affecting _Layout. */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #E4FDE1; /* New background color */
+    overflow-y: auto; /* Allow body to scroll if content overflows */
+    margin: 0; /* Ensure no default body margins cause overflow */
 }
 
-/* New wrapper for centering content on the page */
 .foryou-page-content-wrapper {
     display: flex;
-    flex-direction: column; /* Stack content vertically */
-    justify-content: center; /* Vertically center the content item (card/message) */
-    align-items: center;   /* Horizontally center the content item */
-    min-height: 70vh;      /* Ensure the wrapper has enough height for vertical centering to be noticeable.
-                               Adjust this value based on your header/footer and overall page structure. */
-    width: 100%;           /* Take full width of its parent (likely <main>) */
+    flex-direction: column;
+    justify-content: flex-start; /* Align items to the start for scrolling */
+    align-items: center;  
+    width: 100%;
+    padding: 3rem 1.5rem; 
+    min-height: calc(100vh - 120px); /* Use min-height to allow expansion */
+    height: auto; /* Allow height to grow with content */
+    overflow-y: auto; /* Allow internal content to scroll */
 }
 
-/* Common styling for the items to be centered by the wrapper */
-.foryou-content-item {
-    max-width: 400px; /* Max width for the card and messages */
-    width: 100%;      /* Allows item to shrink if viewport is narrower, respects max-width */
-    margin-top: 1rem; /* Provide some spacing between items if multiple were ever shown, or from wrapper edges */
+.foryou-content-item { /* This class is on .foryou-container */
+    max-width: 420px; 
+    width: 100%;
+    margin-top: 1rem; /* Keep some margin if multiple items were ever possible */
     margin-bottom: 1rem;
-    /* Padding is handled by individual components like .foryou-container or .alert */
 }
 
-.foryou-container {
-    /* max-width: 400px; /* Now handled by .foryou-content-item */
-    /* margin: 2rem auto; /* REMOVED - parent .foryou-page-content-wrapper handles centering and vertical margin */
-    padding: 1rem; /* Keep its own padding for internal content */
+.foryou-container { /* This is the main card visual */
+    background-color: #ffffff; /* Clean white card background */
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); /* Softer shadow */
+    padding: 0; /* Padding will be handled by children or specific sections */
     display: flex;
     flex-direction: column;
-    align-items: center; /* This centers children of .foryou-container (card, actions) */
-    /* width: 100%; /* Ensured by .foryou-content-item */
+    align-items: center; /* This was already here, ensure it's still desired */
+    /* width: 100%; /* Already handled by .foryou-content-item */
 }
 
-.recipe-card {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.075);
-    overflow: hidden;
+.recipe-card { /* Structural div, no distinct visual styling */
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
     width: 100%;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0; /* Let recipe-card-info and foryou-actions handle spacing */
+    /* overflow: hidden; /* Keep if image clipping is needed, but img has radius now */
 }
 
 .recipe-card-img {
     width: 100%;
-    height: 250px; /* Adjust as needed */
+    height: 240px; 
     object-fit: cover;
+    border-top-left-radius: 10px; /* Match .foryou-container radius */
+    border-top-right-radius: 10px; /* Match .foryou-container radius */
+    display: block; /* Remove any extra space below image */
 }
 
 .recipe-card-info {
-    padding: 1rem 1.25rem;
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem; /* Generous padding, less at bottom before actions */
     text-align: center;
+    width: 100%; /* Ensure it takes full width for padding to work as expected */
 }
 
 .recipe-card-category {
     display: inline-block;
-    background-color: #e9ecef;
-    color: #495057;
-    padding: 0.3rem 0.8rem;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    margin-bottom: 0.75rem;
+    background-color: #eab374; /* Warm orange/tan accent from image */
+    color: #ffffff; /* White text for contrast */
+    padding: 0.4rem 1rem; /* Adjusted padding */
+    border-radius: 6px; /* Slightly less rounded for a modern feel */
+    font-size: 0.78rem; /* Fine-tuned font size */
+    font-weight: 600; 
+    margin-bottom: 1rem; /* Increased margin */
+    text-transform: uppercase;
+    letter-spacing: 0.06em; /* Slightly more spacing */
 }
 
 .recipe-card-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-    color: #343a40;
+    font-size: 1.8rem; /* Increased font size */
+    font-weight: 700; /* Bold */
+    margin-bottom: 0.6rem;
+    color: #4c5144; /* Dark grayish-green text from image logo */
 }
 
 .recipe-card-area {
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    color: #5a6268; /* Keeping a neutral secondary text color */
+    margin-bottom: 1rem;
 }
 
-.recipe-card-details-btn {
-    display: block;
-    width: fit-content;
-    margin: 0.5rem auto 0 auto; /* Centered if it's the only item */
-    font-size: 0.85rem;
-}
-
-/* Updated style for the View Details link to be less prominent */
 .recipe-card-details-link {
-    display: block;
-    width: fit-content;
-    margin: 0.75rem auto 0.25rem auto; /* Adjusted margin */
-    font-size: 0.85rem;
-    color: #6c757d; /* Bootstrap's secondary text color */
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 500; /* Medium weight */
+    color: #4c5144; /* Dark grayish-green for link text */
     text-decoration: none;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.2rem;
+    padding: 0.5rem 1.25rem; 
+    border-radius: 6px;   
+    border: 1px solid #4c5144; /* Border matching text */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.15s ease-in-out;
 }
 
 .recipe-card-details-link:hover {
-    color: #5a6268;
-    text-decoration: underline;
-    background-color: #f8f9fa; /* Light hover for interactivity */
+    background-color: #4c5144; /* Fill with border color on hover */
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px); /* Subtle lift */
 }
 
 .foryou-actions {
     display: flex;
-    justify-content: center; /* Center the two buttons */
-    gap: 1.5rem; /* Space between buttons */
+    justify-content: space-around;
     width: 100%;
-    margin-bottom: 1rem;
+    padding: 1rem 1.5rem 1.5rem 1.5rem; /* Top padding to separate from info, side/bottom padding */
+    margin-top: 0; 
 }
 
 .btn-action {
-    background-color: #fff;
-    border: 2px solid #eee;
-    border-radius: 50%; /* Circular buttons */
-    width: 70px; /* Increased from 60px */
-    height: 70px; /* Increased from 60px */
+    font-size: 1.2rem; 
+    padding: 0.6rem 1.1rem;  
+    border-radius: 8px; /* Softer rounding */
+    width: auto; 
+    height: auto; 
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s ease-in-out;
-}
-
-.btn-action i {
-    font-size: 2.2rem; /* Increased from 1.8rem */
-}
-
-.btn-dislike {
-    /* Specific styling for dislike, e.g., color of icon if needed */
-}
-
-.btn-dislike i {
-    color: #dc3545; /* Red for dislike X */
-}
-
-.btn-like {
-    /* Specific styling for like */
-}
-
-.btn-like i {
-    color: #198754; /* Green for like check */
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.15s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid transparent; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
 .btn-action:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.btn-action:active {
-    transform: translateY(0px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.btn-action i {
+    font-size: 1.6rem; 
+    margin: 0 0.15rem; 
 }
 
-/* Adjustments for overall page if desired */
-@media (max-width: 576px) {
-    .foryou-container {
-        margin: 1rem auto;
-    }
-    .recipe-card-title {
-        font-size: 1.3rem;
-    }
-    .btn-action {
-        width: 58px; /* Increased from 50px */
-        height: 58px; /* Increased from 50px */
-    }
-    .btn-action i {
-        font-size: 1.8rem; /* Increased from 1.5rem */
-    }
-} 
+.btn-dislike {
+    background-color: #f8f9fa; /* Light neutral background */
+    color: #4c5144; /* Dark grayish-green icon/text */
+    border: 1px solid #dee2e6; /* Light border */
+}
+
+.btn-dislike:hover {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    color: #3d3637; /* Slightly darker on hover */
+}
+
+.btn-like {
+    background-color: #76B900; /* Accent green from image */
+    color: #ffffff; /* White icon/text */
+    border: 1px solid #76B900;
+}
+
+.btn-like:hover {
+    background-color: #68A000; /* Darker green */
+    border-color: #68A000;
+    color: #ffffff;
+}
+
+/* Alert styling for error messages - simplified */
+.alert.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+    border-radius: 0.25rem; /* Standard radius */
+    padding: 0.75rem 1.25rem; /* Standard Bootstrap alert padding */
+}
+
+.alert.alert-danger .btn-primary {
+    background-color: #007bff; /* Standard primary */
+    border-color: #007bff;
+    color: #ffffff;
+}
+
+.alert.alert-danger .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Styling for the 'no recipe' message - simplified */
+.text-center.foryou-content-item p {
+    font-size: 1rem; /* Standard text size */
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.text-center.foryou-content-item .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    padding: 0.5rem 1rem; /* Standard button padding */
+    font-size: 1rem;
+}
+
+.text-center.foryou-content-item .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}

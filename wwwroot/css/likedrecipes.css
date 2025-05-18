@@ -1,124 +1,154 @@
 /* Liked Recipes Page Specific Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff; /* Clean white background like app UIs */
+}
+
 .liked-recipes-page-container {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 1rem;
+    max-width: 1140px; 
+    margin: 2.5rem auto; /* Increased top/bottom margin */
+    padding: 2rem 1.5rem; 
 }
 
 .page-title {
     text-align: center;
-    margin-bottom: 2rem;
-    color: #333;
+    margin-bottom: 3rem; /* More space below title */
+    font-size: 2.8rem; /* Larger, more impactful title */
+    font-weight: 700; /* Bolder */
+    color: #333333; /* Dark gray for strong contrast */
+}
+
+.alert.alert-info { 
+    background-color: #f8f9fa; /* Light gray, less prominent */
+    border-color: #dee2e6;
+    color: #495057;
+    padding: 1.5rem;
+    border-radius: 12px; /* Rounded corners */
+}
+
+.alert.alert-info .btn-primary {
+    background-color: #76B900; /* Accent green from image */
+    border-color: #76B900;
+    color: #ffffff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px; /* Pill-like shape */
+    font-weight: 500;
+}
+
+.alert.alert-info .btn-primary:hover {
+    background-color: #68A000; /* Darker green */
+    border-color: #68A000;
 }
 
 .liked-recipes-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsive grid */
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Wider min card width */
+    gap: 2.5rem; /* Increased gap for a more spacious layout */
 }
 
 .liked-recipe-card {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+    border-radius: 16px; /* More rounded corners, like app cards */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07); /* Softer, diffused shadow */
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
 }
 
 .liked-recipe-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-6px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
 }
 
 .liked-recipe-card-image-container {
     width: 100%;
-    height: 200px; /* Fixed height for image container */
+    height: 230px; 
     overflow: hidden;
 }
 
 .liked-recipe-card-img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Ensures image covers the area, might crop */
+    object-fit: cover;
     display: block;
+    /* Top corners will be rounded by the parent card's overflow:hidden and border-radius */
 }
 
 .liked-recipe-card-info {
-    padding: 1rem;
-    flex-grow: 1; /* Allows this section to grow and push actions to the bottom */
+    padding: 1.5rem; /* Generous padding */
+    flex-grow: 1;
+    text-align: left; 
 }
 
 .liked-recipe-card-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem; 
     font-weight: 600;
-    color: #333;
+    color: #333333;
     margin-top: 0;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.85rem;
 }
 
 .liked-recipe-card-cuisine,
 .liked-recipe-card-category,
 .liked-recipe-card-tags {
-    font-size: 0.9rem;
-    color: #555;
-    margin-bottom: 0.3rem;
+    font-size: 0.9rem; 
+    color: #555555; /* Slightly darker secondary text */
+    margin-bottom: 0.45rem;
+}
+
+.liked-recipe-card-tags {
+    margin-bottom: 1rem; 
 }
 
 .liked-recipe-card-actions {
-    padding: 0.5rem 1rem; /* Reduced padding for a tighter look */
+    padding: 1rem 1.5rem; 
     display: flex;
-    justify-content: flex-end; /* Align buttons to the right */
+    justify-content: flex-end; 
     align-items: center;
-    gap: 0.5rem; /* Space between buttons */
-    border-top: 1px solid #eee;
-    background-color: #f9f9f9; /* Slight background for action area */
+    gap: 0.75rem; 
+    border-top: 1px solid #f0f0f0; /* Lighter border */
 }
 
-.btn-action {
-    background-color: transparent;
-    border: none;
-    color: #555;
-    padding: 0.5rem;
-    border-radius: 50%;
-    display: flex;
+.btn-action { 
+    border: 1px solid transparent;
+    padding: 0.5rem 1rem; 
+    border-radius: 20px; /* Pill-like shape */
+    display: inline-flex; 
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 500; /* Medium weight for button text */
+    line-height: 1.5;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none; /* Ensure links styled as buttons don't have underlines */
 }
 
 .btn-action i {
-    font-size: 1.2rem;
+    font-size: 1.2rem; 
+}
+
+.btn-delete {
+    background-color: #ffffff;
+    color: #E53935; /* Red from Material Design palette */
+    border-color: #E53935;
 }
 
 .btn-delete:hover {
-    background-color: #ffebee; /* Light red for delete hover */
-    color: #d32f2f;
+    background-color: #E53935;
+    color: #ffffff;
+}
+
+.btn-view-details {
+    background-color: #76B900; /* Accent green from image */
+    color: #ffffff;
+    border-color: #76B900;
 }
 
 .btn-view-details:hover {
-    background-color: #e3f2fd; /* Light blue for view details hover */
-    color: #1976d2;
-}
-
-/* Consistency with foryou.css for buttons if needed, or define new ones */
-.btn-primary {
-    background-color: #ff6f61; /* Example primary color */
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-.btn-primary:hover {
-    background-color: #e65a50;
-}
-
-.alert-info {
-    border-left: 5px solid #2196F3; /* Blue accent for info */
+    background-color: #68A000; /* Darker green */
+    border-color: #68A000;
+    color: #ffffff;
 }
 
 /* Responsive adjustments */
@@ -130,4 +160,4 @@
     .liked-recipe-card-title {
         font-size: 1.1rem;
     }
-} 
+}
