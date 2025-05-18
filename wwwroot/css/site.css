@@ -75,3 +75,97 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Styles for Login and Register pages */
+.auth-container {
+    min-height: calc(100vh - 56px); /* 56px is the navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F2FAE9; /* Honeydew */
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: #E7FFCE; /* Nyanza */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card h2 {
+    color: #333; /* Darker text for contrast */
+    margin-bottom: 30px; /* Increased margin slightly */
+    text-align: center;
+    font-weight: 700; /* Made font bolder */
+    font-size: 2.5rem; /* Increased font size significantly */
+    text-transform: uppercase; /* Added uppercase transformation */
+    letter-spacing: 1px; /* Added letter spacing */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Added attractive font */
+}
+
+.auth-card .form-floating label {
+    color: #555;
+}
+
+.auth-card .form-control {
+    background-color: #fff;
+    border: 1px solid #D8FFB1; /* Tea green */
+    border-radius: 5px;
+    padding: 12px 15px;
+    height: auto; /* Override default height if necessary */
+}
+
+.auth-card .form-control:focus {
+    border-color: #B6DA9F; /* Celadon */
+    box-shadow: 0 0 0 0.2rem rgba(182, 218, 159, 0.25); /* Celadon with transparency */
+}
+
+.auth-card .btn-primary {
+    background-color: #A8D38D; /* Pistachio */
+    border-color: #A8D38D; /* Pistachio */
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.auth-card .btn-primary:hover,
+.auth-card .btn-primary:focus {
+    background-color: #B6DA9F; /* Celadon */
+    border-color: #B6DA9F; /* Celadon */
+    box-shadow: 0 0 0 0.2rem rgba(168, 211, 141, 0.5); /* Pistachio with transparency for focus */
+}
+
+.auth-card .text-danger {
+    font-size: 0.9rem;
+}
+
+.auth-card hr {
+    border-top: 1px solid #D8FFB1; /* Tea green */
+}
+
+.auth-card .checkbox label {
+    color: #555;
+}
+
+.auth-card .form-check-input:checked {
+    background-color: #A8D38D; /* Pistachio */
+    border-color: #A8D38D; /* Pistachio */
+}
+
+.auth-card .form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(168, 211, 141, 0.25); /* Pistachio with transparency */
+}
+
+.auth-card p a {
+    color: #A8D38D; /* Pistachio */
+    text-decoration: none;
+}
+
+.auth-card p a:hover {
+    color: #B6DA9F; /* Celadon */
+    text-decoration: underline;
+}
