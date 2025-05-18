@@ -5,8 +5,8 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Linq;
 using Microsoft.Extensions.Logging;
-using foodswipe.Data; // Added for ApplicationDbContext
-using Microsoft.EntityFrameworkCore; // Added for FirstOrDefaultAsync
+using foodswipe.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace foodswipe.Controllers
 {
@@ -14,13 +14,13 @@ namespace foodswipe.Controllers
     {
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly ILogger<RecipeController> _logger;
-        private readonly ApplicationDbContext _context; // Added DbContext
+        private readonly ApplicationDbContext _context;
 
-        public RecipeController(IHttpClientFactory httpClientFactory, ILogger<RecipeController> logger, ApplicationDbContext context) // Injected DbContext
+        public RecipeController(IHttpClientFactory httpClientFactory, ILogger<RecipeController> logger, ApplicationDbContext context)
         {
             _httpClientFactory = httpClientFactory;
             _logger = logger;
-            _context = context; // Assigned DbContext
+            _context = context;
         }
 
         [HttpGet("/recipe")]
@@ -41,7 +41,6 @@ namespace foodswipe.Controllers
 
             Meal? meal = null;
 
-            // Try to get the meal from the database first
             meal = await _context.Meals.FindAsync(id);
 
             if (meal != null)
@@ -51,7 +50,6 @@ namespace foodswipe.Controllers
                 return View("Recipe", meal);
             }
 
-            // Meal not in DB, try fetching from API as a fallback
             _logger.LogInformation("Recipe with ID {RecipeId} not found in local DB, fetching from API.", id);
             var httpClient = _httpClientFactory.CreateClient();
             try
@@ -67,8 +65,7 @@ namespace foodswipe.Controllers
                     
                     if (meal != null && !string.IsNullOrEmpty(meal.idMeal))
                     {
-                        // Save the newly fetched meal to the database
-                        var existingMeal = await _context.Meals.FindAsync(meal.idMeal); // Re-check to be absolutely sure before adding
+                        var existingMeal = await _context.Meals.FindAsync(meal.idMeal);
                         if (existingMeal == null)
                         {
                             _context.Meals.Add(meal);
@@ -89,20 +86,20 @@ namespace foodswipe.Controllers
                 {
                     _logger.LogWarning("Failed to fetch a successful response from TheMealDB API for recipe ID {RecipeId}. Status: {StatusCode}", id, response.StatusCode);
                     ViewData["ErrorMessage"] = "Could not retrieve the recipe at this time. The external service may be down. Please try again later.";
-                    return View("Recipe", new Meal()); // Show error, meal is still null
+                    return View("Recipe", new Meal());
                 }
             }
             catch (HttpRequestException ex)
             {
                 _logger.LogError(ex, "HTTP request error fetching recipe with ID: {RecipeId}", id);
                 ViewData["ErrorMessage"] = "Failed to connect to the recipe service. Please check your network connection.";
-                return View("Recipe", new Meal()); // Show error, meal is still null
+                return View("Recipe", new Meal());
             }
             catch (JsonException ex)
             {
                 _logger.LogError(ex, "JSON deserialization error for recipe with ID: {RecipeId}", id);
                 ViewData["ErrorMessage"] = "There was an issue processing the recipe data.";
-                return View("Recipe", new Meal()); // Show error, meal is still null
+                return View("Recipe", new Meal());
             }
         }
     }

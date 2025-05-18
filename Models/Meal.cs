@@ -2,13 +2,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http.Headers;
 using Microsoft.AspNetCore.WebUtilities;
-using System.ComponentModel.DataAnnotations; // Added for [Key]
+using System.ComponentModel.DataAnnotations;
 
 namespace foodswipe.Models
 {
     public class Meal
     {
-        [Key] // Designate idMeal as the primary key
+        [Key]
         public string? idMeal { get; set; }
         public string? strMeal { get; set; }
         public string? strCategory { get; set; }
@@ -68,7 +68,7 @@ namespace foodswipe.Models
             {
                 if (string.IsNullOrEmpty(strSource)) return null;
                 try { return new Uri(strSource).Host; }
-                catch { return strSource; } // Fallback if URI is invalid
+                catch { return strSource; }
             }
         }
 
@@ -91,7 +91,7 @@ namespace foodswipe.Models
                     }
                     return null;
                 }
-                catch (UriFormatException) { return null; /* Invalid URI */ }
+                catch (UriFormatException) { return null; }
             }
         }
 

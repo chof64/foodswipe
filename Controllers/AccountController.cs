@@ -21,14 +21,14 @@ namespace foodswipe.Controllers
         }
 
         [HttpGet]
-        [Route("/register")] // Added route attribute
+        [Route("/register")]
         public IActionResult Register()
         {
             return View();
         }
 
         [HttpPost]
-        [Route("/register")] // Added route attribute
+        [Route("/register")]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (ModelState.IsValid)
@@ -44,7 +44,6 @@ namespace foodswipe.Controllers
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
 
-                // Automatically sign in the user after registration
                 var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, user.Email),
@@ -53,13 +52,13 @@ namespace foodswipe.Controllers
                 var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity));
 
-                return RedirectToAction("ForYou", "ForYou"); // Changed redirect to ForYou page
+                return RedirectToAction("ForYou", "ForYou");
             }
             return View(model);
         }
 
         [HttpGet]
-        [Route("/login")] // Added route attribute
+        [Route("/login")]
         public IActionResult Login(string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -67,7 +66,7 @@ namespace foodswipe.Controllers
         }
 
         [HttpPost]
-        [Route("/login")] // Added route attribute
+        [Route("/login")]
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -100,7 +99,7 @@ namespace foodswipe.Controllers
                     }
                     else
                     {
-                        return RedirectToAction("ForYou", "ForYou"); // Changed redirect to ForYou page
+                        return RedirectToAction("ForYou", "ForYou");
                     }
                 }
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -108,7 +107,7 @@ namespace foodswipe.Controllers
             return View(model);
         }
 
-        [HttpPost("/logout")] // Updated to specific route and ensures it's a POST
+        [HttpPost("/logout")]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
@@ -116,15 +115,14 @@ namespace foodswipe.Controllers
         }
 
         [HttpGet]
-        [Route("/account")] // Added route attribute
+        [Route("/account")]
         public IActionResult Account()
         {
             var userEmail = User.FindFirstValue(ClaimTypes.Name);
             if (userEmail == null)
             {
-                return Redirect("/login"); // Changed to redirect to the /login route
+                return Redirect("/login");
             }
-            // You can fetch more user details from the database if needed
             var viewModel = new UserNameViewModel { Name = userEmail }; 
             return View(viewModel);
         }

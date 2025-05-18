@@ -8,12 +8,12 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
-using Microsoft.AspNetCore.Authorization; // Add this line
-using System.Security.Claims; // Added for User.FindFirstValue
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace foodswipe.Controllers
 {
-    [Authorize] // Add this attribute
+    [Authorize]
     public class LikedRecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -32,15 +32,14 @@ namespace foodswipe.Controllers
         {
             ViewData["Title"] = "Liked Recipes";
 
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Get current user's ID
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrEmpty(userId))
             {
-                // This case should ideally not be hit if [Authorize] is working correctly
-                return Unauthorized(); // Or RedirectToAction("Login", "Account");
+                return Unauthorized();
             }
 
             var likedRecipeEntries = await _context.LikedRecipes
-                                             .Where(lr => lr.UserId == userId) // Filter by UserId
+                                             .Where(lr => lr.UserId == userId)
                                              .OrderByDescending(lr => lr.LikedAt)
                                              .ToListAsync();
 
@@ -49,12 +48,10 @@ namespace foodswipe.Controllers
 
             foreach (var entry in likedRecipeEntries)
             {
-                // Try to get the meal from the database first
                 var meal = await _context.Meals.FindAsync(entry.RecipeId);
 
                 if (meal == null)
                 {
-                    // Meal not in DB, try fetching from API as a fallback
                     _logger.LogInformation("Meal with ID {RecipeId} not found in local DB, fetching from API.", entry.RecipeId);
                     try
                     {
@@ -66,12 +63,11 @@ namespace foodswipe.Controllers
                             meal = mealApiResponse?.Meals?.FirstOrDefault();
                             if (meal != null && !string.IsNullOrEmpty(meal.idMeal))
                             {
-                                // Save the newly fetched meal to the database
                                 var existingMeal = await _context.Meals.FindAsync(meal.idMeal);
                                 if (existingMeal == null)
                                 {
                                     _context.Meals.Add(meal);
-                                    await _context.SaveChangesAsync(); // Save changes after adding new meal
+                                    await _context.SaveChangesAsync();
                                     _logger.LogInformation("Saved new meal with ID {RecipeId} from API to DB.", meal.idMeal);
                                 }
                             }
@@ -102,7 +98,6 @@ namespace foodswipe.Controllers
                 else
                 {
                     _logger.LogWarning("Could not retrieve meal with ID {RecipeId} from DB or API.", entry.RecipeId);
-                    // Optionally, add a placeholder or skip if meal is still null
                 }
             }
             return View(displayModels);
@@ -117,14 +112,14 @@ namespace foodswipe.Controllers
                 return BadRequest("Invalid ID.");
             }
 
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Get current user's ID
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (string.IsNullOrEmpty(userId))
             {
                 return Unauthorized();
             }
 
             var likedRecipe = await _context.LikedRecipes
-                                      .FirstOrDefaultAsync(lr => lr.Id == likedRecipeEntryId && lr.UserId == userId); // Ensure user owns the like
+                                      .FirstOrDefaultAsync(lr => lr.Id == likedRecipeEntryId && lr.UserId == userId);
 
             if (likedRecipe == null)
             {

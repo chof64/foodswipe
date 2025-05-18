@@ -4,10 +4,8 @@
 
 namespace foodswipe.Migrations
 {
-    /// <inheritdoc />
     public partial class AddMealsTable : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -73,7 +71,6 @@ namespace foodswipe.Migrations
                 });
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

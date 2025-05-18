@@ -4,10 +4,8 @@
 
 namespace foodswipe.Migrations
 {
-    /// <inheritdoc />
     public partial class AddUserIdToLikedRecipes : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
@@ -18,7 +16,6 @@ namespace foodswipe.Migrations
                 defaultValue: "");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
